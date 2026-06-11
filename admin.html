@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Panel</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="bg-animation">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div class="container">
+
+  <!-- Login -->
+
+  <div id="loginBox">
+
+    <h1 class="logo">
+      ⚙ ADMIN PANEL
+    </h1>
+
+    <input
+    type="password"
+    id="adminPass"
+    placeholder="Enter Password">
+
+    <button onclick="adminLogin()">
+      Login
+    </button>
+
+  </div>
+
+  <!-- Dashboard -->
+
+  <div
+  id="adminPanel"
+  style="display:none;">
+
+    <h1 class="logo">
+      🚀 DASHBOARD
+    </h1>
+
+    <input
+    type="number"
+    id="maxMembers"
+    placeholder="Today's Player Limit">
+
+    <button onclick="saveLimit()">
+      Save Limit
+    </button>
+
+    <br><br>
+
+    <h2 id="memberCount">
+      Members: 0
+    </h2>
+
+    <div id="memberList"></div>
+
+    <br>
+
+    <a href="winners.html">
+      🏆 View Winners
+    </a>
+
+    <br>
+
+    <a href="index.html">
+      ⬅ Back To Contest
+    </a>
+
+  </div>
+
+</div>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>

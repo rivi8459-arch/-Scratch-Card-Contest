@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Winners</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🏆 Winners List</h1>
+
+<div id="winnerList">
+Loading...
+</div>
+
+<a href="index.html">
+⬅ Back
+</a>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+ collection,
+ getDocs
+}
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+const winnerList =
+document.getElementById(
+"winnerList"
+);
+
+winnerList.innerHTML = "";
+
+const snap =
+await getDocs(
+collection(db,"winners")
+);
+
+if(snap.empty){
+
+ winnerList.innerHTML =
+ "<h3>No Winners Yet</h3>";
+
+}
+
+snap.forEach(doc=>{
+
+ const d = doc.data();
+
+ winnerList.innerHTML += `
+ <div class="card">
+   ${d.name}
+ </div>
+ `;
+
+});
+
+</script>
+
+</body>
+</html>
